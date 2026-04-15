@@ -1,46 +1,169 @@
-# Getting Started with Create React App
+# Sekhon Gurshan Final Site - Portfolio Website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Project Overview
+A portfolio website built with React and TypeScript using the component
+library created in Assignment 12. The site showcases completed work,
+skills, resources, and developer setup. It includes ESLint, Prettier,
+Husky pre-commit hooks, GitHub Actions CI/CD, and is containerized
+using Docker running on localhost:5575.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## How I Created and Set Up the Project
 
-### `npm start`
+### Step 1 - Created the project folder
+mkdir sekhon_gurshan_coding_assignment14
+cd sekhon_gurshan_coding_assignment14
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### Step 2 - Created React app with TypeScript template
+npx create-react-app sekhon_gurshan_final_site --template typescript
+cd sekhon_gurshan_final_site
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+### Step 3 - Installed styled-components
+npm install styled-components
+npm install --save-dev @types/styled-components
 
-### `npm test`
+### Step 4 - Copied component library from Assignment 12
+Copied the entire src/components folder from sekhon_gurshan_coding_assignment12
+into sekhon_gurshan_final_site/src/components
+Copied .storybook folder from sekhon_gurshan_coding_assignment12
+Components used in portfolio:
+- HeroImage - Header banner section
+- Card - Work/projects section
+- Label - Skills section labels
+- Text - Descriptions throughout
+- Img - Resource icons
+- Button - Visit links in resources
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Tooling Configuration
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Step 5 - Installed Prettier
+npm install --save-dev prettier
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Created .prettierrc file in project root:
+{
+  "semi": true,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "es5"
+}
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Step 6 - Configured ESLint
+ESLint comes pre-installed with Create React App.
+Updated eslintConfig in package.json:
+{
+  "eslintConfig": {
+    "extends": ["react-app", "react-app/jest"],
+    "rules": {
+      "import/no-anonymous-default-export": "off",
+      "storybook/no-renderer-packages": "off",
+      "@typescript-eslint/no-unused-vars": "off"
+    }
+  }
+}
 
-### `npm run eject`
+Created .env file with:
+DISABLE_ESLINT_PLUGIN=true
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Step 7 - Installed and configured Husky
+npm install --save-dev husky
+npx husky init
+Added "prepare": "husky" to scripts in package.json
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Updated .husky/pre-commit file with the following checks:
+- Prettier check - blocks commit if formatting is wrong
+- ESLint check - blocks commit if code quality fails
+- Jest tests - blocks commit if any test fails
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Step 8 - Configured GitHub Actions
+Created .github/workflows/ci.yml
+The workflow runs on every push and pull request to main/master
+It runs the following checks automatically:
+- Install dependencies
+- Run Prettier check
+- Run ESLint check
+- Run all Jest tests
+If any check fails GitHub notifies that the build failed
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+---
 
-## Learn More
+## Storybook Integration
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Step 9 - Copied Storybook config from Assignment 12
+Copied .storybook folder into project root
+Installed Storybook packages:
+npm install --save-dev storybook @storybook/react @storybook/react-webpack5
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Step 10 - Ran Storybook to verify components
+npm run storybook
+Opens at http://localhost:6006
+All 9 components visible with Default and Disabled stories
+
+---
+
+## Dockerization
+
+### Step 11 - Created nginx.conf
+Configured nginx to serve the app on port 5575
+
+### Step 12 - Created Dockerfile
+Two stage build:
+Stage 1 - Node 20 Alpine builds the React app
+Stage 2 - Nginx Alpine serves the production build on port 5575
+
+### Step 13 - Pushed to GitHub
+git init
+git add .
+git commit -m "Assignment 14 - Portfolio Website"
+git remote add origin https://github.com/Gurshan0313/sekhon_gurshan_coding_assignment14.git
+git push -u origin main
+
+---
+
+## How to Run on localhost:5575
+
+### Step 1 - Clone the repository
+git clone https://github.com/Gurshan0313/sekhon_gurshan_coding_assignment14.git
+cd sekhon_gurshan_coding_assignment14
+
+### Step 2 - Build the Docker image
+docker build -t sekhon_gurshan_coding_assignment14 .
+
+### Step 3 - Run the container
+docker run --name sekhon_gurshan_coding_assignment14 -p 5575:5575 sekhon_gurshan_coding_assignment14
+
+### Step 4 - Open browser at
+http://localhost:5575
+or
+http://127.0.0.1:5575
+
+---
+
+## Stopping the Container
+docker stop sekhon_gurshan_coding_assignment14
+
+## Removing the Container
+docker rm sekhon_gurshan_coding_assignment14
+
+---
+
+## Components Used from Assignment 12
+- HeroImage - Full width header banner with title and subtitle
+- Card - Project cards in work section
+- Label - Section labels in skills and resources
+- Text - Descriptions and content throughout
+- Img - Resource icons in resources section
+- Button - Visit links in resources section
+
+## Built With
+- React 19
+- TypeScript
+- Styled Components
+- Storybook
+- Husky
+- Prettier
+- ESLint
+- GitHub Actions
+- Docker + Nginxs
